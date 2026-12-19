@@ -1,0 +1,20 @@
+{
+  "name": "tapo-c210-nvr",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local NVR web application for TP-Link Tapo C210 cameras",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c cyan,magenta \"npm --workspace=server run dev\" \"npm --workspace=client run dev\"",
+    "build": "npm --workspace=server run build && npm --workspace=client run build",
+    "start": "npm --workspace=server run start",
+    "typecheck": "npm --workspace=server run typecheck && npm --workspace=client run typecheck",
+    "test": "npm --workspace=server run test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
