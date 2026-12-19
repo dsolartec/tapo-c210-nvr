@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Calendar, Download, Film, RefreshCw, Trash2 } from 'lucide-react';
+import { Calendar, ChevronDown, Download, Film, RefreshCw, Trash2 } from 'lucide-react';
 import { api, formatBytes, type Camera, type RecordingClip } from '../api';
 
 interface RecordingsPageProps {
@@ -59,18 +59,21 @@ export function RecordingsPage({ cameras }: RecordingsPageProps) {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-900/70 p-4">
         <div className="flex flex-wrap items-center gap-3">
-          <select
-            value={selectedCamera}
-            onChange={(e) => setSelectedCamera(e.target.value)}
-            className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100"
-          >
-            <option value="">All Cameras</option>
-            {cameras.map((cam) => (
-              <option key={cam.id} value={cam.id}>
-                {cam.name}
-              </option>
-            ))}
-          </select>
+          <div className="relative inline-flex items-center">
+            <select
+              value={selectedCamera}
+              onChange={(e) => setSelectedCamera(e.target.value)}
+              className="appearance-none rounded-lg border border-slate-700 bg-slate-950 py-2 pl-3 pr-9 text-sm text-slate-100"
+            >
+              <option value="">All Cameras</option>
+              {cameras.map((cam) => (
+                <option key={cam.id} value={cam.id}>
+                  {cam.name}
+                </option>
+              ))}
+            </select>
+            <ChevronDown className="pointer-events-none absolute right-2.5 h-4 w-4 text-slate-400" />
+          </div>
 
           <div className="relative flex items-center">
             <Calendar className="pointer-events-none absolute left-3 h-4 w-4 text-slate-400" />
@@ -78,7 +81,7 @@ export function RecordingsPage({ cameras }: RecordingsPageProps) {
               type="date"
               value={selectedDate}
               onChange={(e) => setSelectedDate(e.target.value)}
-              className="rounded-lg border border-slate-700 bg-slate-950 py-2 pl-9 pr-3 text-sm text-slate-100"
+              className="rounded-lg border border-slate-700 bg-slate-950 py-2 pl-9 pr-3 text-sm text-slate-100 [color-scheme:dark]"
             />
           </div>
 

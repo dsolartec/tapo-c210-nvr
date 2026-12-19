@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { CheckCircle2, Edit2, Plus, Trash2, Wifi, X, XCircle } from 'lucide-react';
+import { CheckCircle2, ChevronDown, Edit2, Plus, Trash2, Wifi, X, XCircle } from 'lucide-react';
 import { api, type Camera, type CameraFormInput } from '../api';
 
 interface CamerasPageProps {
@@ -279,31 +279,37 @@ export function CamerasPage({ cameras, onRefresh }: CamerasPageProps) {
                   <label className="mb-1 block text-xs font-medium text-slate-300">
                     Record Stream
                   </label>
-                  <select
-                    value={form.recordStream}
-                    onChange={(e) =>
-                      setForm({ ...form, recordStream: e.target.value as 'stream1' | 'stream2' })
-                    }
-                    className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"
-                  >
-                    <option value="stream1">stream1 (HD 2K/1080p)</option>
-                    <option value="stream2">stream2 (SD 360p)</option>
-                  </select>
+                  <div className="relative flex items-center">
+                    <select
+                      value={form.recordStream}
+                      onChange={(e) =>
+                        setForm({ ...form, recordStream: e.target.value as 'stream1' | 'stream2' })
+                      }
+                      className="w-full appearance-none rounded-lg border border-slate-700 bg-slate-950 py-2 pl-3 pr-9 text-sm text-white"
+                    >
+                      <option value="stream1">stream1 (HD 2K/1080p)</option>
+                      <option value="stream2">stream2 (SD 360p)</option>
+                    </select>
+                    <ChevronDown className="pointer-events-none absolute right-2.5 h-4 w-4 text-slate-400" />
+                  </div>
                 </div>
                 <div>
                   <label className="mb-1 block text-xs font-medium text-slate-300">
                     Live View Stream
                   </label>
-                  <select
-                    value={form.liveStream}
-                    onChange={(e) =>
-                      setForm({ ...form, liveStream: e.target.value as 'stream1' | 'stream2' })
-                    }
-                    className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"
-                  >
-                    <option value="stream2">stream2 (SD - Fast)</option>
-                    <option value="stream1">stream1 (HD)</option>
-                  </select>
+                  <div className="relative flex items-center">
+                    <select
+                      value={form.liveStream}
+                      onChange={(e) =>
+                        setForm({ ...form, liveStream: e.target.value as 'stream1' | 'stream2' })
+                      }
+                      className="w-full appearance-none rounded-lg border border-slate-700 bg-slate-950 py-2 pl-3 pr-9 text-sm text-white"
+                    >
+                      <option value="stream2">stream2 (SD - Fast)</option>
+                      <option value="stream1">stream1 (HD)</option>
+                    </select>
+                    <ChevronDown className="pointer-events-none absolute right-2.5 h-4 w-4 text-slate-400" />
+                  </div>
                 </div>
               </div>
 
